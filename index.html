@@ -9,6 +9,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playwrite+FR+Trad+Guides&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 </head>
 <body>
+  <div class="intro-layar" id="introLayar">
+    <video id="introVideo" class="intro-video" poster="intro-bg.jpg" playsinline>
+  <source src="intro-zani.mp4" type="video/mp4">
+</video>
+
+    <div class="intro-konten">
+      <p class="intro-sub">WELCOME TO MY WEBSITE</p>
+      <h2 class="intro-judul">AZKAA'S WORLD</h2>
+      <p class="intro-info">Discover the amazing journey of Azkaa!</p>
+    </div>
+
+    <button id="tombolMulai" class="tombol-mulai">▶ Mulai Intro</button>
+    <button id="tombolSkip" class="tombol-skip">Lewati Intro ⏭</button>
+  </div>
+
   <h1>Halo, aku Azkaa!</h1>
   <p class="pembuka">Ini website pertamaku.</p> 
   <h2> Aku adalah seorang siswa yang sedang belajar membuat website sederhana.</h2>
@@ -50,5 +65,40 @@
       }
     }
   </script>
-</body>
+<script>
+  // 1. Fungsi tombol musik BGM
+  function toggleMusik() {
+    const audio = document.getElementById('bgm');
+    const btn = document.querySelector('.tombol-musik');
+    if (audio.paused) {
+      audio.play();
+      btn.textContent = '⏸ Jeda Musik';
+    } else {
+      audio.pause();
+      btn.textContent = '🎵 Putar Musik';
+    }
+  }
 
+  // 2. Fungsi intro video + tombol Skip
+  const introLayar = document.getElementById('introLayar');
+  const introVideo = document.getElementById('introVideo');
+  const tombolMulai = document.getElementById('tombolMulai');
+  const tombolSkip = document.getElementById('tombolSkip');
+
+  function tutupIntro() {
+    introVideo.pause();
+    introLayar.classList.add('intro-selesai');
+  }
+
+  tombolMulai.addEventListener('click', () => {
+    tombolMulai.style.display = 'none';
+    introVideo.play();
+    setTimeout(() => {
+      tombolSkip.classList.add('tampil');
+    }, 5000); // tombol Skip muncul setelah 5 detik
+  });
+
+  tombolSkip.addEventListener('click', tutupIntro);
+  introVideo.addEventListener('ended', tutupIntro);
+</script>
+</body>
