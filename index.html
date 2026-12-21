@@ -34,3 +34,21 @@
     </div>
   </div>
 
+  <audio id="bgm" src="lagu-zani.mp3" loop></audio>
+  <button class="tombol-musik" onclick="toggleMusik()">🎵 Putar Musik</button>
+
+  <script>
+    function toggleMusik() {
+      const audio = document.getElementById('bgm');
+      const btn = document.querySelector('.tombol-musik');
+      if (audio.paused) {
+        audio.play();
+        btn.textContent = '⏸ Jeda Musik';
+      } else {
+        audio.pause();
+        btn.textContent = '🎵 Putar Musik';
+      }
+    }
+  </script>
+</body>
+
